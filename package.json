@@ -1,6 +1,6 @@
 {
   "name": "koishi-plugin-foxy-misc",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Small utility bundle for the Foxy bot: per-user message ignore (silently drop a user's messages before any other plugin sees them).",
   "main": "lib/index.js",
   "files": [
@@ -27,12 +27,16 @@
     "qq"
   ],
   "engines": {
-    "node": ">=20.19.0"
+    "node": ">=18.0.0"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/"
   },
   "peerDependencies": {
     "koishi": "^4.18.0"
   },
   "koishi": {
+    "category": "tool",
     "description": {
       "zh": "Foxy 杂项工具集。当前提供按用户忽略消息：命中的用户在其它插件（ChatLuna、指令、复读等）收到之前就被静默丢弃，可按群限定范围，支持运行时增删名单。",
       "en": "Small utility bundle for the Foxy bot. Currently provides per-user message ignore: matched users' messages are dropped before any other plugin sees them, with optional per-guild scoping and a runtime-managed list."

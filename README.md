@@ -6,6 +6,8 @@ Foxy 机器人的杂项工具集。当前包含一个功能：**按用户忽略�
 
 > 这个插件不修改 ChatLuna，也不依赖它的内部实现，因此 ChatLuna 升级不会影响它；反过来它也不会影响 ChatLuna 的更新。
 
+判断依据是会话里的 `userId`，与平台无关：QQ、Discord、Telegram 等的号段都能用，本文以 QQ 为例。
+
 ## 安装
 
 ```bash
@@ -15,6 +17,28 @@ npm install koishi-plugin-foxy-misc --registry=https://registry.npmjs.org
 或在 Koishi 控制台的「插件市场」搜索 `foxy-misc` 安装。
 
 安装后在插件列表里启用，配置里的「忽略用户」填上 QQ 号即可生效。
+
+## 配置示例
+
+```yaml
+foxy-misc:m1sc01:
+  enableIgnore: true
+  ignoreUserIds:
+    - '3364552338'
+  ignoreGuildIds: []      # 留空 = 所有群都忽略
+  ignorePrivate: true     # 私聊也忽略
+  ignoreLog: true
+  enableCommands: true
+  adminUserIds:
+    - '2242711967'
+```
+
+只想在某个群里忽略某人时，把群号写进 `ignoreGuildIds`：
+
+```yaml
+  ignoreGuildIds:
+    - '123456789'
+```
 
 ## 配置
 
@@ -80,6 +104,10 @@ QQ 的「加入黑名单」作用在关系链上：对方不能私聊你、不�
 - 忽略是**按 `userId`** 判断的，与昵称、群名片无关；QQ 号变更后需要重新配置。
 - 被忽略的用户**无法通过聊天自救**（连指令也被吞掉），移出名单必须由管理员操作。
 - 忽略只作用于消息事件。如果其它插件通过协议端主动拉取（例如读取群成员列表、历史消息）拿到的数据，不受此限制。
+
+## 卸载
+
+在控制台停用或移除插件即可。指令写入的名单保存在 `storeFile`（默认 `data/foxy-misc/ignore.json`），卸载后不会自动删除，需要的话手动清理。
 
 ## 许可
 
