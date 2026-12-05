@@ -112,3 +112,22 @@ QQ 的「加入黑名单」作用在关系链上：对方不能私聊你、不�
 ## 许可
 
 MIT
+## 戳一戳
+
+由「戳一戳」配置段控制。事件来自 OneBot 的 `notice/poke`，只处理**戳机器人自己**的情况，戳别人不归本插件管。
+
+| 配置项 | 说明 | 默认 |
+| --- | --- | --- |
+| `enablePoke` | 总开关 | 开 |
+| `pokeBackChance` | 反戳回去的概率 | 0.5 |
+| `pokeReplyChance` | 回应一句话的概率 | 0.3 |
+| `pokeReplyTexts` | 固定回应文案，随机取一条 | 内置三句 |
+| `pokeWake` | 把戳一戳当成一次 @，交给下游（ChatLuna 等）处理 | 开 |
+| `pokeWakeChance` | 命中唤醒的概率 | 0.3 |
+| `pokeWakeTexts` | 伪造给模型的消息内容 | `（戳了戳你）` |
+| `pokeCooldownSec` | 同一会话同一人的冷却秒数 | 30 |
+| `pokeRespectIgnore` | 忽略名单里的人戳也不回应 | 开 |
+
+反戳优先调用协议端的 `send_poke`；协议端不支持时静默跳过（不会报错刷屏）。
+
+唤醒是「尽力而为」：它把这条事件伪造成一条普通消息重新派发，因此能否真正唤醒取决于下游插件是否按普通消息接收。若你的 ChatLuna 不吃这条消息，把 `pokeWake` 关掉、只用 `pokeReplyTexts` 回一句即可。
