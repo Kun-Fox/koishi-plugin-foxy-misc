@@ -1,6 +1,6 @@
 {
   "name": "koishi-plugin-foxy-misc",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Small utility bundle for the Foxy bot: per-user message ignore (silently drop a user's messages before any other plugin sees them).",
   "main": "lib/index.js",
   "files": [
