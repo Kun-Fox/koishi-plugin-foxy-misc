@@ -114,6 +114,8 @@ QQ 的「加入黑名单」作用在关系链上：对方不能私聊你、不�
 MIT
 ## 戳一戳
 
+> 事件来源：同时监听 Koishi 的 `notice` 与 `internal/session`（部分协议端只派发后者），用 1.2 秒窗口去重；字段取 `session.onebot.target_id / user_id / group_id`，与 `bot-poke` 一致。
+
 由「戳一戳」配置段控制。事件来自 OneBot 的 `notice/poke`，只处理**戳机器人自己**的情况，戳别人不归本插件管。
 
 | 配置项 | 说明 | 默认 |
